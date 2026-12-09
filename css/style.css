@@ -2054,3 +2054,84 @@ img {
     padding: 0;
   }
 }
+
+
+/* ==========================================================================
+   3D DEPTH, PERSPECTIVE TILT & INTERACTIVE GLARE EFFECTS
+   ========================================================================== */
+.hero-visual {
+  perspective: 1200px;
+}
+
+.avatar-card-wrapper {
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+.avatar-card {
+  transform-style: preserve-3d;
+}
+
+.avatar-img-frame {
+  transform: translateZ(25px);
+}
+
+.avatar-details {
+  transform: translateZ(35px);
+}
+
+.floating-badge {
+  transform: translateZ(55px);
+}
+
+.project-card,
+.skill-category-card,
+.highlight-card,
+.education-card,
+.timeline-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 5;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(139, 92, 246, 0.05) 35%,
+    transparent 70%
+  );
+}
+
+.tilt-active .tilt-glare {
+  opacity: 1;
+}
+
+.project-card .project-icon-large {
+  transform: translateZ(35px);
+}
+
+.project-card:hover .project-icon-large {
+  transform: translateZ(50px) scale(1.15) rotate(-5deg);
+}
+
+/* 3D Scroll Reveal */
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(10deg) translateY(30px) scale(0.97);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-3d.revealed {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+}

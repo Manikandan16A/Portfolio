@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initBackToTop();
   initFooterYear();
+  init3DTilt();
+  init3DScrollReveal();
 });
 
 /* ==========================================================================
@@ -257,6 +259,53 @@ function initProjectFilters() {
    5. Interactive Project Details Modal & Data
    ========================================================================== */
 const projectData = {
+  'resume-analyzer': {
+    title: 'Resume Analyzer — Intelligent Resume & ATS Evaluator',
+    category: 'TypeScript Web Application',
+    date: '2026',
+    overview:
+      'A type-safe TypeScript application designed to parse, evaluate, and score resumes against target job descriptions, helping candidates optimize their CVs for Applicant Tracking Systems (ATS).',
+    keyFeatures: [
+      'Structured resume parsing and keyword extraction built with TypeScript.',
+      'Automated ATS compatibility scoring and section-by-section feedback.',
+      'Clean, responsive UI for uploading, reviewing, and comparing resume metrics.',
+      'Modular, strongly-typed architecture for reliable data processing.'
+    ],
+    techStack: ['TypeScript', 'React', 'ATS Analysis', 'Frontend Architecture'],
+    impact: 'Helps job seekers identify skill gaps and improve resume match rates before applying.',
+    github: 'https://github.com/Manikandan16A/Resume-Analyzer'
+  },
+  'career-ops': {
+    title: 'Career-Ops — Open-Source AI Job Search Agent',
+    category: 'AI Automation & Job Search Platform (JavaScript)',
+    date: '2026',
+    overview:
+      'An open-source AI job search agent and job finder that scans job boards, scores each role 1–5 against your CV before applying, tailors ATS-friendly resumes and cover letters, and assists with interview preparation.',
+    keyFeatures: [
+      'Automated job board scanning and role matching.',
+      '1–5 CV compatibility scoring engine to prioritize high-fit opportunities.',
+      'ATS-friendly resume and cover letter tailoring.',
+      'Built-in interview preparation and application tracking workflows.'
+    ],
+    techStack: ['JavaScript', 'Node.js', 'AI Automation', 'ATS Optimization'],
+    impact: 'Streamlines the end-to-end job search pipeline from discovery to tailored application.',
+    github: 'https://github.com/Manikandan16A/career-ops'
+  },
+  'hrone-api': {
+    title: 'HROne Attendance API — Python Automation Service',
+    category: 'Backend & API Automation (Python)',
+    date: 'October 2026',
+    overview:
+      'A Python-based backend API service built to automate HROne attendance workflows, check-in/check-out integrations, and structured attendance data retrieval.',
+    keyFeatures: [
+      'RESTful API endpoints for programmatic attendance management.',
+      'Automated session handling and request validation in Python.',
+      'Clean JSON responses for seamless integration with scripts or dashboards.'
+    ],
+    techStack: ['Python', 'REST API', 'Automation', 'Backend'],
+    impact: 'Eliminates repetitive manual attendance check-ins through reliable API automation.',
+    github: 'https://github.com/Manikandan16A/hrone-attendance-api'
+  },
   petition: {
     title: 'Petition Digitalizer — Modern Grievance & Tracking Platform',
     category: 'Full Stack Web Platform (React, Node.js, PostgreSQL)',
@@ -589,4 +638,82 @@ function initFooterYear() {
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
+}
+
+
+/* ==========================================================================
+   11. 3D Interactive Tilt & Glare Effect
+   ========================================================================== */
+function init3DTilt() {
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  if (isTouchDevice) return;
+
+  const tiltTargets = document.querySelectorAll(
+    '.project-card, .skill-category-card, .highlight-card, .education-card, .avatar-card-wrapper'
+  );
+
+  tiltTargets.forEach((card) => {
+    const isHero = card.classList.contains('avatar-card-wrapper');
+    const maxTilt = isHero ? 12 : 8;
+
+    let glare = null;
+    if (!isHero) {
+      glare = document.createElement('div');
+      glare.className = 'tilt-glare';
+      card.appendChild(glare);
+    }
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = ((y - centerY) / centerY) * -maxTilt;
+      const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`;
+      card.classList.add('tilt-active');
+
+      if (glare) {
+        const glareX = (x / rect.width) * 100;
+        const glareY = (y / rect.height) * 100;
+        card.style.setProperty('--glare-x', `${glareX.toFixed(1)}%`);
+        card.style.setProperty('--glare-y', `${glareY.toFixed(1)}%`);
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      card.classList.remove('tilt-active');
+    });
+  });
+}
+
+/* ==========================================================================
+   12. 3D Scroll Reveal Animation
+   ========================================================================== */
+function init3DScrollReveal() {
+  const revealTargets = document.querySelectorAll(
+    '.project-card, .skill-category-card, .highlight-card, .timeline-item, .education-card, .contact-card'
+  );
+
+  if (!('IntersectionObserver' in window)) return;
+
+  revealTargets.forEach((el) => el.classList.add('reveal-3d'));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  revealTargets.forEach((el) => observer.observe(el));
 }
