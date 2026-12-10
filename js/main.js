@@ -275,6 +275,21 @@ const projectData = {
     impact: 'Helps job seekers identify skill gaps and improve resume match rates before applying.',
     github: 'https://github.com/Manikandan16A/Resume-Analyzer'
   },
+  'sweety-tracker': {
+    title: 'Sweety Blood Glucose Tracker — Health Monitoring App',
+    category: 'HealthTech Web Application (JavaScript)',
+    date: '2026',
+    overview:
+      'An interactive blood glucose tracking web application built with JavaScript to help users log daily readings, monitor glycemic ranges, and review health trends.',
+    keyFeatures: [
+      'Quick logging of blood glucose levels with timestamps and meal context.',
+      'Visual trend tracking and range indicators for better daily monitoring.',
+      'Clean, responsive interface designed for effortless mobile and desktop use.'
+    ],
+    techStack: ['JavaScript', 'HTML5', 'CSS3', 'HealthTech'],
+    impact: 'Simplifies daily blood glucose record-keeping and personal health tracking.',
+    github: 'https://github.com/Manikandan16A/Sweety-blood-glucose-tracker-'
+  },
   petition: {
     title: 'Petition Digitalizer — Modern Grievance & Tracking Platform',
     category: 'Full Stack Web Platform (React, Node.js, PostgreSQL)',
