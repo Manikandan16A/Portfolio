@@ -275,37 +275,6 @@ const projectData = {
     impact: 'Helps job seekers identify skill gaps and improve resume match rates before applying.',
     github: 'https://github.com/Manikandan16A/Resume-Analyzer'
   },
-  'career-ops': {
-    title: 'Career-Ops — Open-Source AI Job Search Agent',
-    category: 'AI Automation & Job Search Platform (JavaScript)',
-    date: '2026',
-    overview:
-      'An open-source AI job search agent and job finder that scans job boards, scores each role 1–5 against your CV before applying, tailors ATS-friendly resumes and cover letters, and assists with interview preparation.',
-    keyFeatures: [
-      'Automated job board scanning and role matching.',
-      '1–5 CV compatibility scoring engine to prioritize high-fit opportunities.',
-      'ATS-friendly resume and cover letter tailoring.',
-      'Built-in interview preparation and application tracking workflows.'
-    ],
-    techStack: ['JavaScript', 'Node.js', 'AI Automation', 'ATS Optimization'],
-    impact: 'Streamlines the end-to-end job search pipeline from discovery to tailored application.',
-    github: 'https://github.com/Manikandan16A/career-ops'
-  },
-  'hrone-api': {
-    title: 'HROne Attendance API — Python Automation Service',
-    category: 'Backend & API Automation (Python)',
-    date: 'October 2026',
-    overview:
-      'A Python-based backend API service built to automate HROne attendance workflows, check-in/check-out integrations, and structured attendance data retrieval.',
-    keyFeatures: [
-      'RESTful API endpoints for programmatic attendance management.',
-      'Automated session handling and request validation in Python.',
-      'Clean JSON responses for seamless integration with scripts or dashboards.'
-    ],
-    techStack: ['Python', 'REST API', 'Automation', 'Backend'],
-    impact: 'Eliminates repetitive manual attendance check-ins through reliable API automation.',
-    github: 'https://github.com/Manikandan16A/hrone-attendance-api'
-  },
   petition: {
     title: 'Petition Digitalizer — Modern Grievance & Tracking Platform',
     category: 'Full Stack Web Platform (React, Node.js, PostgreSQL)',
