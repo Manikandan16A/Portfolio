@@ -342,57 +342,74 @@
 
   <!-- Resume Modal -->
   <div id="resume-modal" class="modal-overlay" aria-hidden="true">
-    <div class="modal-card resume-modal-card">
-      <button class="modal-close-btn" id="resume-modal-close" aria-label="Close resume">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="resume-preview-header">
-        <div>
-          <h2>MANIKANDAN A &mdash; Résumé</h2>
-          <p>Kovilpatti, Tamil Nadu, India &bull; B.Tech Information Technology</p>
-        </div>
-        <button class="resume-pill-btn" onclick="window.print()">
-          <i class="fa-solid fa-print"></i> Print / Save PDF
-        </button>
+  <div class="modal-card resume-modal-card">
+    <button class="modal-close-btn" id="resume-modal-close" aria-label="Close resume">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="resume-preview-header">
+      <div>
+        <h2>Manikandan A · Résumé</h2>
+        <p>Kovilpatti, Tamil Nadu · B.Tech Information Technology</p>
       </div>
-      <div class="resume-sheet">
-        <div class="cv-header" style="text-align:center; margin-bottom:1rem;">
-          <h1 style="font-size:1.75rem; font-weight:800;">MANIKANDAN A</h1>
-          <p style="font-size:0.88rem; color:#475569;">Kovilpatti, Tamil Nadu, India | +91 9342208486 | manikandanmk1657@gmail.com</p>
-          <p style="font-size:0.85rem; font-weight:600;">
-            <a href="https://www.linkedin.com/in/manikandan-a-dev" target="_blank" style="color:#0284c7;">LinkedIn</a> |
-            <a href="https://github.com/Manikandan16A" target="_blank" style="color:#0284c7;">GitHub</a>
-          </p>
-        </div>
-        <hr style="border:0; height:1px; background:#0f172a; margin:0.75rem 0;">
-        <div class="cv-section">
-          <h3>EXECUTIVE SUMMARY</h3>
-          <p>B.Tech IT graduate with hands-on experience in React, Node.js, Express.js, PostgreSQL, plus Python and Django, built through internships and academic projects. Strong problem-solving ability and a fast learner, seeking a Graduate Developer role to grow under experienced mentorship.</p>
-        </div>
-        <div class="cv-section">
-          <h3>TECHNICAL SKILLS</h3>
-          <ul>
-            <li><strong>Programming Languages:</strong> Python, Java, JavaScript, TypeScript</li>
-            <li><strong>Frontend:</strong> HTML, CSS, Bootstrap, React</li>
-            <li><strong>Backend:</strong> Node.js, Express.js, Django</li>
-            <li><strong>Databases:</strong> MySQL, MongoDB, PostgreSQL, MS SQL</li>
-            <li><strong>Data Structures &amp; Algorithms:</strong> Arrays, Strings, Linked Lists, Recursion, Sorting &amp; Searching</li>
-            <li><strong>Tools:</strong> Git, Postman</li>
-          </ul>
-        </div>
-        <div class="cv-section">
-          <h3>EXPERIENCE</h3>
-          <p><strong>Full Stack Developer | College Project: Petition Digitalizer</strong> (July 2025) — React, Express.js, PostgreSQL, SDLC, JWT Auth, Real-time tracking.</p>
-          <p><strong>Backend Developer | Hudsmer Business Solutions</strong> (June 2025) — Product Listing &amp; Search System using PHP &amp; MySQL.</p>
-          <p><strong>Backend Developer | Shanmuga AI Technologies Pvt Ltd</strong> (October 2024) — Billing Software application in Python.</p>
-        </div>
-        <div class="cv-section">
-          <h3>EDUCATION</h3>
-          <p><strong>B.Tech, Information Technology</strong> (2022–2026) — National Engineering College, Kovilpatti — <strong>CGPA 7.42/10</strong></p>
-        </div>
+      <button class="resume-pill-btn" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> Print / Save PDF
+      </button>
+    </div>
+
+    <div class="resume-sheet">
+      <div class="cv-header">
+        <h1>MANIKANDAN A</h1>
+        <p class="ct">+91 9342208486 | manikandanmk1657@gmail.com</p>
+        <p class="ct"><a href="https://www.linkedin.com/in/manikandan-a-dev">LinkedIn</a> | <a href="https://github.com/Manikandan16A">GitHub</a> | <a href="https://manikandan16a.github.io/Portfolio/">Portfolio</a></p>
+      </div>
+      <hr>
+
+      <div class="cv-section">
+      <h3>PROFESSIONAL SUMMARY</h3>
+        <p>B.Tech Information Technology graduate (2026) skilled in Java, Python and JavaScript. Built a full-stack PERN platform that replaced a manual petition process and completed two backend internships. Looking for an entry-level full-stack or backend developer role where I can ship real features.</p>
+      </div>
+      <div class="cv-section">
+      <h3>EDUCATION</h3>
+        <p class="row"><strong>Bachelor of Technology, Information Technology · National Engineering College, Kovilpatti</strong><span>2022 – 2026</span></p>
+        <p><strong>Relevant coursework:</strong> Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks, Software Engineering</p>
+        <p class="row"><strong>Class 12 · Kamaraj Matriculation Higher Secondary School, Kovilpatti (Tamil Nadu State Board)</strong><span>2022</span></p>
+      </div>
+      <div class="cv-section">
+      <h3>PROJECTS</h3>
+        <p class="row"><strong>AI Resume Analyser</strong><span>React · FastAPI · PostgreSQL</span></p>
+        <ul><li>Upload a resume PDF and a job description to get an ATS score, matched and missing skills, and suggestions, with JWT login and a dashboard of score history and skill-gap charts.</li></ul>
+        <p class="row"><strong>Petition Digitalizer</strong><span>React · Express.js · PostgreSQL</span></p>
+        <ul><li>Replaced a manual petition process where petitioners had no visibility into status, with authentication, role-based dashboards for users and administrators, petition tracking and real-time status updates.</li><li>Tested with around 10 users.</li></ul>
+        <p class="row"><strong>FarmerCrate</strong><span>React Native · Express.js · PostgreSQL · Python · LightGBM</span></p>
+        <ul><li>AI crop price prediction and smart agricultural marketplace: farmer verification, product management, transparent pricing and order management, plus a LightGBM price and demand prediction model.</li></ul>
+        <p class="row"><strong>Automated Attendance System</strong><span>Python · OpenCV · Linux</span></p>
+        <ul><li>Face-recognition attendance marking run from a Linux command line; recognises and marks attendance for around 60 faces.</li></ul>
+      </div>
+      <div class="cv-section">
+      <h3>INTERNSHIPS</h3>
+        <p class="row"><strong>Backend Developer Intern · Hudsmer Business Solutions</strong><span>June 2025</span></p>
+        <ul><li>Built a product listing and filtered search module with MySQL for a live business application, improving product discoverability and query response times.</li></ul>
+        <p class="row"><strong>Backend Developer Intern · Shanmuga AI Technologies Pvt Ltd</strong><span>October 2024</span></p>
+        <ul><li>Developed a Python billing application automating invoice generation and payment processing, reducing manual errors and processing time.</li></ul>
+      </div>
+      <div class="cv-section">
+      <h3>RELEVANT SKILLS</h3>
+        <ul>
+          <li><strong>Technical:</strong> Python, Java, JavaScript; React, Node.js, Express.js, Django; PostgreSQL, MySQL, MongoDB; RESTful APIs</li>
+          <li><strong>Tools &amp; Platforms:</strong> Git, GitHub, Postman, Linux</li>
+          <li><strong>Soft skills:</strong> Leadership, Team Collaboration, Problem-Solving, Communication, Time Management, Adaptability</li>
+        </ul>
+      </div>
+      <div class="cv-section">
+      <h3>ACTIVITIES</h3>
+        <p class="row"><strong>Vice President and President · IT Association, National Engineering College</strong><span>1 year each</span></p>
+        <ul><li>Served as Vice President and then President, organising around 20–25 association events.</li></ul>
+        <p><strong>Volunteer · National Service Scheme (NSS), NEC</strong></p>
+        <ul><li>Recognised as Best Volunteer of the Year for community service work.</li></ul>
       </div>
     </div>
   </div>
+</div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="js/main.js?v=4"></script>
