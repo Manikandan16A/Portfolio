@@ -132,7 +132,20 @@ img {
 .text-primary { color: var(--primary-light) !important; }
 .text-light { color: #f8fafc !important; }
 
-/* --- Background Particle Canvas & Glowing Blobs --- */
+/* --- Scroll Progress Bar & 3D Three.js Canvas --- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--cyan), #ec4899);
+  z-index: 2000;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
+
+#three-canvas,
 #particle-canvas {
   position: fixed;
   top: 0;

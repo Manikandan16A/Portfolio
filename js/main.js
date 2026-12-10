@@ -5,7 +5,8 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initTypewriter();
-  initParticleCanvas();
+  initThreeScene();
+  initScrollProgress();
   initNavbar();
   initProjectFilters();
   initProjectModals();
@@ -700,4 +701,153 @@ function init3DScrollReveal() {
   );
 
   revealTargets.forEach((el) => observer.observe(el));
+}
+
+
+/* ==========================================================================
+   13. Scroll Progress Bar
+   ========================================================================== */
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress-bar');
+  if (!bar) return;
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = `${progress.toFixed(1)}%`;
+  });
+}
+
+/* ==========================================================================
+   14. Scroll-Driven 3D Three.js Scene
+   ========================================================================== */
+function initThreeScene() {
+  const canvas = document.getElementById('three-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(
+    60,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1000
+  );
+  camera.position.z = 18;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true
+  });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // Centerpiece 3D Torus Knot (Wireframe)
+  const torusGeo = new THREE.TorusKnotGeometry(3.2, 0.85, 120, 18);
+  const torusMat = new THREE.MeshBasicMaterial({
+    color: 0x8b5cf6,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.22
+  });
+  const torusKnot = new THREE.Mesh(torusGeo, torusMat);
+  torusKnot.position.set(5, 0, -2);
+  scene.add(torusKnot);
+
+  // Secondary 3D Icosahedron
+  const icoGeo = new THREE.IcosahedronGeometry(2.4, 1);
+  const icoMat = new THREE.MeshBasicMaterial({
+    color: 0x06b6d4,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.25
+  });
+  const icosahedron = new THREE.Mesh(icoGeo, icoMat);
+  icosahedron.position.set(-7, -3, -4);
+  scene.add(icosahedron);
+
+  // 3D Starfield / Particle Galaxy
+  const starCount = 900;
+  const starGeo = new THREE.BufferGeometry();
+  const starPositions = new Float32Array(starCount * 3);
+  const starColors = new Float32Array(starCount * 3);
+
+  const colorViolet = new THREE.Color(0x8b5cf6);
+  const colorCyan = new THREE.Color(0x06b6d4);
+
+  for (let i = 0; i < starCount; i++) {
+    const i3 = i * 3;
+    starPositions[i3] = (Math.random() - 0.5) * 60;
+    starPositions[i3 + 1] = (Math.random() - 0.5) * 60;
+    starPositions[i3 + 2] = (Math.random() - 0.5) * 50;
+
+    const mixedColor = Math.random() > 0.5 ? colorViolet : colorCyan;
+    starColors[i3] = mixedColor.r;
+    starColors[i3 + 1] = mixedColor.g;
+    starColors[i3 + 2] = mixedColor.b;
+  }
+
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+  starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+  const starMat = new THREE.PointsMaterial({
+    size: 0.14,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.8
+  });
+  const stars = new THREE.Points(starGeo, starMat);
+  scene.add(stars);
+
+  // Mouse Parallax & Scroll Tracking
+  let targetMouseX = 0;
+  let targetMouseY = 0;
+  let scrollProgress = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  window.addEventListener('scroll', () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const elapsed = clock.getElapsedTime();
+
+    // Smoothly scrub 3D objects & camera with scroll
+    torusKnot.rotation.x = elapsed * 0.18 + scrollProgress * Math.PI * 2;
+    torusKnot.rotation.y = elapsed * 0.24 + scrollProgress * Math.PI * 1.5;
+    torusKnot.position.x = 5 - scrollProgress * 10;
+    torusKnot.position.y = Math.sin(scrollProgress * Math.PI * 2) * 2.5;
+
+    icosahedron.rotation.x = -elapsed * 0.2 + scrollProgress * Math.PI * 1.5;
+    icosahedron.rotation.y = elapsed * 0.15 - scrollProgress * Math.PI * 2;
+    icosahedron.position.x = -7 + scrollProgress * 12;
+
+    stars.rotation.y = elapsed * 0.03 + scrollProgress * 0.8;
+    stars.rotation.x = scrollProgress * 0.4;
+
+    // Smooth mouse parallax on camera
+    camera.position.x += (targetMouseX * 1.8 - camera.position.x) * 0.05;
+    camera.position.y += (-targetMouseY * 1.4 - camera.position.y) * 0.05;
+    camera.position.z = 18 - Math.sin(scrollProgress * Math.PI) * 4;
+    camera.lookAt(0, 0, 0);
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
 }

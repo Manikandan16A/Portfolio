@@ -29,8 +29,11 @@
 </head>
 <body class="bg-dark text-light">
 
-  <!-- Interactive Particle Background Canvas -->
-  <canvas id="particle-canvas"></canvas>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- 3D Three.js Interactive Background Canvas -->
+  <canvas id="three-canvas"></canvas>
 
   <!-- Ambient Glow Blobs -->
   <div class="blob-glow blob-primary"></div>
@@ -1266,6 +1269,8 @@
     </div>
   </div>
 
+  <!-- Three.js for 3D Animated Scene -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <!-- Custom Javascript -->
   <script src="js/main.js"></script>
 </body>
