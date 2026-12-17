@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manikandan A | Portfolio</title>
+  <title>Manikandan A | Software Developer Portfolio</title>
   <meta name="description" content="Manikandan A — Full Stack &amp; Backend Developer. B.Tech IT graduate building scalable web apps and backend systems." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body>
 
-  <!-- 3D Three.js Subtle Background -->
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- Interactive Cursor Spotlight -->
+  <div id="cursor-spotlight" class="cursor-spotlight"></div>
+
+  <!-- 3D Three.js Interactive Background -->
   <canvas id="three-canvas"></canvas>
 
   <!-- Toast -->
@@ -39,43 +45,57 @@
           <div class="status-badge">
             <span class="live-dot" style="display:inline-block;"></span> Open to opportunities
           </div>
-          <p class="hero-eyebrow">Hi, I'm Manikandan A</p>
-          <h1 class="hero-title">Software<br/>Developer</h1>
+          <p class="hero-eyebrow">Hi, I'm <span class="text-white">Manikandan A</span></p>
+          <h1 class="hero-title">Software<br/><span class="gradient-word">Developer</span></h1>
+          <div class="hero-type-row">
+            <span class="type-prefix">&gt;_</span>
+            <span id="typewriter-text" class="type-dynamic"></span>
+            <span class="type-cursor">|</span>
+          </div>
           <p class="hero-desc">
             Transforming ideas into scalable and seamless digital experiences with
             <span class="accent-text">full-stack &amp; backend</span> development.
           </p>
+
+          <!-- Social Icon Squares + Resume -->
+          <div class="hero-actions-row">
+            <div class="icon-squares">
+              <a href="https://github.com/Manikandan16A" target="_blank" rel="noopener noreferrer" class="icon-sq" title="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/manikandan-a-dev" target="_blank" rel="noopener noreferrer" class="icon-sq" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="mailto:manikandanmk1657@gmail.com" class="icon-sq" title="Email">
+                <i class="fa-solid fa-envelope"></i>
+              </a>
+            </div>
+            <button id="btn-open-resume" class="resume-pill-btn">
+              <i class="fa-regular fa-file-lines"></i> View Résumé
+            </button>
+          </div>
         </div>
 
         <div class="hero-right">
-          <div class="hero-photo-card tilt-card">
-            <div class="hero-photo-frame">
-              <img src="images/Mani_A.jpg" alt="Manikandan A" class="hero-photo-img" />
+          <div class="hero-photo-wrapper">
+            <div class="hero-photo-glow"></div>
+            <div class="hero-photo-card tilt-card">
+              <div class="hero-photo-frame">
+                <img src="images/Mani_A.jpg" alt="Manikandan A" class="hero-photo-img" />
+              </div>
+              <div class="hero-photo-meta">
+                <span class="photo-name">Manikandan A</span>
+                <span class="photo-loc"><i class="fa-solid fa-location-dot"></i> Kovilpatti, India</span>
+              </div>
             </div>
-            <div class="hero-photo-meta">
-              <span class="photo-name">Manikandan A</span>
-              <span class="photo-loc"><i class="fa-solid fa-location-dot"></i> Kovilpatti, India</span>
+            <div class="hero-float-chip chip-1">
+              <i class="fa-brands fa-react text-cyan"></i> React &amp; Node.js
+            </div>
+            <div class="hero-float-chip chip-2">
+              <i class="fa-brands fa-python text-purple"></i> Python &amp; SQL
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Social Icon Squares + Resume -->
-      <div class="hero-actions-row">
-        <div class="icon-squares">
-          <a href="https://github.com/Manikandan16A" target="_blank" rel="noopener noreferrer" class="icon-sq" title="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/manikandan-a-dev" target="_blank" rel="noopener noreferrer" class="icon-sq" title="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a href="mailto:manikandanmk1657@gmail.com" class="icon-sq" title="Email">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-        </div>
-        <button id="btn-open-resume" class="resume-pill-btn">
-          <i class="fa-regular fa-file-lines"></i> View Résumé
-        </button>
       </div>
 
       <!-- Tech Stack Marquee -->
@@ -150,20 +170,35 @@
 
     <!-- PROJECTS SECTION -->
     <section id="projects" class="projects-section">
-      <p class="section-eyebrow">My work</p>
-      <h2 class="section-heading">Projects</h2>
+      <div class="projects-head-row">
+        <div>
+          <p class="section-eyebrow">My work</p>
+          <h2 class="section-heading">Projects</h2>
+        </div>
+        <div class="filter-pills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="fullstack">Full Stack</button>
+          <button class="filter-pill" data-filter="backend">Backend</button>
+          <button class="filter-pill" data-filter="frontend">Frontend / TS</button>
+        </div>
+      </div>
 
       <div class="projects-grid">
 
         <!-- 1. Resume Analyzer -->
-        <article class="project-card tilt-card">
-          <div class="project-preview">
-            <span class="preview-title">Resume Analyzer</span>
+        <article class="project-card tilt-card reveal-3d" data-category="frontend fullstack">
+          <div class="project-preview preview-theme-1">
+            <div class="preview-grid-bg"></div>
+            <i class="fa-solid fa-file-circle-check preview-bg-icon"></i>
+            <div class="preview-center">
+              <span class="preview-tag">TypeScript · ATS</span>
+              <span class="preview-title">Resume Analyzer</span>
+            </div>
           </div>
           <div class="project-meta">
             <div>
               <h3 class="project-name">Resume Analyzer</h3>
-              <span class="project-status">TypeScript · ATS Evaluator</span>
+              <span class="project-status">TypeScript · Smart CV Scoring</span>
             </div>
             <div class="project-btns">
               <a href="https://github.com/Manikandan16A/Resume-Analyzer" target="_blank" rel="noopener noreferrer" class="sq-btn" title="Source Code">
@@ -177,14 +212,19 @@
         </article>
 
         <!-- 2. Petition Digitalizer -->
-        <article class="project-card tilt-card">
-          <div class="project-preview">
-            <span class="preview-title">Petition Digitalizer</span>
+        <article class="project-card tilt-card reveal-3d" data-category="fullstack backend">
+          <div class="project-preview preview-theme-2">
+            <div class="preview-grid-bg"></div>
+            <i class="fa-solid fa-file-signature preview-bg-icon"></i>
+            <div class="preview-center">
+              <span class="preview-tag">React · PostgreSQL</span>
+              <span class="preview-title">Petition Digitalizer</span>
+            </div>
           </div>
           <div class="project-meta">
             <div>
               <h3 class="project-name">Petition Digitalizer</h3>
-              <span class="project-status">Full Stack · React &amp; PostgreSQL</span>
+              <span class="project-status">Full Stack · Live Grievance Tracking</span>
             </div>
             <div class="project-btns">
               <a href="https://github.com/Manikandan16A/Petition-Digitalizer" target="_blank" rel="noopener noreferrer" class="sq-btn" title="Source Code">
@@ -198,14 +238,19 @@
         </article>
 
         <!-- 3. Product Listing & Search -->
-        <article class="project-card tilt-card">
-          <div class="project-preview">
-            <span class="preview-title">Product Search</span>
+        <article class="project-card tilt-card reveal-3d" data-category="backend">
+          <div class="project-preview preview-theme-3">
+            <div class="preview-grid-bg"></div>
+            <i class="fa-solid fa-magnifying-glass-chart preview-bg-icon"></i>
+            <div class="preview-center">
+              <span class="preview-tag">PHP · MySQL</span>
+              <span class="preview-title">Product Search</span>
+            </div>
           </div>
           <div class="project-meta">
             <div>
               <h3 class="project-name">Product Listing &amp; Search</h3>
-              <span class="project-status">Internship · PHP &amp; MySQL</span>
+              <span class="project-status">Internship · Hudsmer Business Solutions</span>
             </div>
             <div class="project-btns">
               <a href="https://github.com/Manikandan16A/Product-Listing-and-Searching" target="_blank" rel="noopener noreferrer" class="sq-btn" title="Source Code">
@@ -219,14 +264,19 @@
         </article>
 
         <!-- 4. Billing Software -->
-        <article class="project-card tilt-card">
-          <div class="project-preview">
-            <span class="preview-title">Billing Software</span>
+        <article class="project-card tilt-card reveal-3d" data-category="backend">
+          <div class="project-preview preview-theme-4">
+            <div class="preview-grid-bg"></div>
+            <i class="fa-solid fa-file-invoice-dollar preview-bg-icon"></i>
+            <div class="preview-center">
+              <span class="preview-tag">Python · Automation</span>
+              <span class="preview-title">Billing Software</span>
+            </div>
           </div>
           <div class="project-meta">
             <div>
               <h3 class="project-name">Billing Software</h3>
-              <span class="project-status">Internship · Python Automation</span>
+              <span class="project-status">Internship · Shanmuga AI Technologies</span>
             </div>
             <div class="project-btns">
               <a href="https://github.com/Manikandan16A/Billing_Software" target="_blank" rel="noopener noreferrer" class="sq-btn" title="Source Code">
@@ -240,14 +290,19 @@
         </article>
 
         <!-- 5. FarmerCrate -->
-        <article class="project-card tilt-card">
-          <div class="project-preview">
-            <span class="preview-title">FarmerCrate</span>
+        <article class="project-card tilt-card reveal-3d" data-category="fullstack backend">
+          <div class="project-preview preview-theme-5">
+            <div class="preview-grid-bg"></div>
+            <i class="fa-solid fa-seedling preview-bg-icon"></i>
+            <div class="preview-center">
+              <span class="preview-tag">Node.js · Flutter</span>
+              <span class="preview-title">FarmerCrate</span>
+            </div>
           </div>
           <div class="project-meta">
             <div>
               <h3 class="project-name">FarmerCrate Platform</h3>
-              <span class="project-status">Full Stack · Node.js &amp; Flutter</span>
+              <span class="project-status">Full Stack · AgriTech Supply Chain</span>
             </div>
             <div class="project-btns">
               <a href="https://github.com/Manikandan16A/FarmerCrate" target="_blank" rel="noopener noreferrer" class="sq-btn" title="Source Code">
@@ -261,14 +316,19 @@
         </article>
 
         <!-- 6. Sweety Blood Glucose Tracker -->
-        <article class="project-card tilt-card">
-          <div class="project-preview">
-            <span class="preview-title">Sweety Tracker</span>
+        <article class="project-card tilt-card reveal-3d" data-category="frontend">
+          <div class="project-preview preview-theme-6">
+            <div class="preview-grid-bg"></div>
+            <i class="fa-solid fa-heart-pulse preview-bg-icon"></i>
+            <div class="preview-center">
+              <span class="preview-tag">JavaScript · HealthTech</span>
+              <span class="preview-title">Sweety Tracker</span>
+            </div>
           </div>
           <div class="project-meta">
             <div>
               <h3 class="project-name">Sweety Glucose Tracker</h3>
-              <span class="project-status">JavaScript · HealthTech</span>
+              <span class="project-status">JavaScript · Health Monitoring</span>
             </div>
             <div class="project-btns">
               <a href="https://github.com/Manikandan16A/Sweety-blood-glucose-tracker-" target="_blank" rel="noopener noreferrer" class="sq-btn" title="Source Code">
@@ -395,6 +455,6 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
